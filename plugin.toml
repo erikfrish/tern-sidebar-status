@@ -1,0 +1,8 @@
+schema = 1
+id = "sidebar-status"
+name = "Sidebar Status Highlight"
+version = "0.2.0"
+description = "Highlights working, waiting, failed, and done tabs in the sidebar, and moves active agents to the top."
+icon = "sparkle"
+window = "window.luau"
+styles = ["status.css"]

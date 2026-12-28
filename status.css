@@ -1,0 +1,67 @@
+/* Row washes over Tern's own tab states: the icon's data-st, most pressing first
+   (waiting, failed, working, done). Each wash is a background-image, so the row's native
+   background-color (hover, picked, active) stays, and Tern's icon badge names the state.
+   Colors are the theme's status tokens. Work is --live, never --accent: a theme may set
+   its accent next to its --ok or --bad. */
+
+/* Active: Tern's selection card with a firmer edge; no wash ever covers it */
+.tn-vt .nav-row.on .lbl {
+  font-weight: 600;
+}
+.tn-vt .nav-row.on:not(:focus-visible, .drop) {
+  box-shadow:
+    var(--sel-shadow),
+    inset 0 0 0 1px rgb(from var(--t1) r g b / 24%);
+}
+
+/* Done, unread: the faintest wash, still */
+.tn-vt .nav-row:not(.on):has([data-st='done']) {
+  --sb: rgb(from var(--ok) r g b / 7%);
+  background-image: linear-gradient(var(--sb), var(--sb));
+}
+
+/* Working: a band crosses the row on the beat of the title's shimmer (tnTabShimmer).
+   data-still is a plain running command (an editor, a server), which stays unmarked.
+   :where keeps the weight of the other states' selectors, so failed and waiting win */
+.tn-vt .nav-row:not(.on):has([data-st='working']:where(:not([data-still]))) {
+  --sb: rgb(from var(--live) r g b / 9%);
+  background-image: linear-gradient(
+    105deg,
+    var(--sb) 0%,
+    var(--sb) 35%,
+    rgb(from var(--live) r g b / 30%) 50%,
+    var(--sb) 65%,
+    var(--sb) 100%
+  );
+  background-size: 200% 100%;
+  background-position: 130% 0;
+  animation: sbWorkingSweep 2.4s linear infinite;
+}
+@keyframes sbWorkingSweep {
+  0% {
+    background-position: 130% 0;
+  }
+  50%,
+  100% {
+    background-position: -30% 0;
+  }
+}
+
+/* Failed, then waiting: a stronger wash with an edge, still */
+.tn-vt .nav-row:not(.on):has([data-st='failed']) {
+  --sb: rgb(from var(--bad) r g b / 15%);
+  --sb-edge: rgb(from var(--bad) r g b / 45%);
+}
+.tn-vt .nav-row:not(.on):has([data-st='waiting']) {
+  --sb: rgb(from var(--warn) r g b / 17%);
+  --sb-edge: rgb(from var(--warn) r g b / 55%);
+}
+.tn-vt .nav-row:not(.on):has([data-st='failed'], [data-st='waiting']) {
+  background-image: linear-gradient(var(--sb), var(--sb));
+  background-size: auto;
+  background-position: 0 0;
+  animation: none;
+  &:not(:focus-visible, .drop) {
+    box-shadow: inset 0 0 0 1px var(--sb-edge);
+  }
+}
